@@ -1,0 +1,30 @@
+.scrim { position: fixed; inset: 0; background: rgba(28,33,64,.28); z-index: 30; animation: fade .2s both; }
+.drawer {
+  position: fixed; inset: 0 0 0 auto; width: 440px; max-width: 100%; z-index: 31; overflow: auto;
+  background: var(--paper); box-shadow: -20px 0 40px -20px rgba(28,33,64,.5); padding: 28px;
+  display: flex; flex-direction: column; gap: 10px; animation: slide-in .28s var(--ease-out) both;
+}
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes fade { from { opacity: 0; } }
+.drawer-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: none; border: 0; font-size: 28px; color: var(--muted); cursor: pointer; border-radius: var(--r-ctl); }
+.drawer-x:hover { background: var(--chalk); }
+.drawer-art { color: var(--indigo); }
+.drawer-name { font: 400 30px/1.1 var(--display); color: var(--indigo); padding-right: 40px; }
+.drawer-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.why { background: var(--indigo-soft); border-radius: var(--r-ctl); padding: 14px 16px; margin: 6px 0 10px; font-size: 15px; }
+.why ul { margin: 6px 0 0; padding-left: 18px; }
+.swap-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.swap-toggle { font-size: var(--t-sm); color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.alts { list-style: none; padding: 0; margin: 8px 0 0; }
+.alts li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.alt-art { color: var(--indigo); flex: none; }
+.alt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.alt-name { font-weight: 500; }
+.alt-text small { color: var(--muted); }
+.alt-text small.over { color: var(--sindoor); }
+.drawer-loading { padding: var(--s5); display: grid; place-items: center; }
+.swap-none { padding: var(--s3) 0; }
+@media (max-width: 640px) {
+  .drawer { inset: auto 0 0 0; width: 100%; max-height: 88vh; border-radius: 14px 14px 0 0; animation-name: rise; }
+  @keyframes rise { from { transform: translateY(100%); } }
+}

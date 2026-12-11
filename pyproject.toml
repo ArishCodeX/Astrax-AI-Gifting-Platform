@@ -1,0 +1,29 @@
+# Makes `edge_si` an installable package, so Python, pytest and IDEs (PyCharm, VS Code) all resolve
+# `edge_si.*` and its relative imports the same way.
+#
+#   pip install -e .          # once, inside the project's virtualenv (editable: code changes apply at once)
+#
+# Runtime dependencies stay in requirements.txt (Docker and CI install from it); they are read from there.
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-si"
+version = "0.1.0"
+description = "Astrax / The Pyramid Verse: Edge SI backend for AI-powered B2B corporate gifting"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["edge_si*"]
+exclude = ["tests*", "scripts*", "docs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

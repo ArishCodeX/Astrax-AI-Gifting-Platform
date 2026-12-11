@@ -1,0 +1,14 @@
+# Adds the frontend to the existing stack without editing the backend's compose file:
+#   docker compose -f docker-compose.yml -f frontend/docker-compose.frontend.yml up -d --build
+# Then open http://localhost:8080
+services:
+  web:
+    build: ./frontend
+    image: astrax-frontend:latest
+    ports:
+      - "8080:80"
+    environment:
+      API_UPSTREAM: http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped

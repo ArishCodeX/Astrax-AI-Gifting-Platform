@@ -1,0 +1,25 @@
+.concierge { display: flex; flex-direction: column; gap: var(--s3); }
+.link-btn { align-self: flex-start; background: none; border: 0; color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
+.thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); max-height: 420px; overflow: auto; }
+.msg { padding: 12px 14px; border-radius: var(--r-ctl); background: var(--paper); border-left: 3px solid var(--line); }
+.msg-client { background: var(--indigo-soft); border-left-color: var(--indigo); }
+.msg-ai { border-left-color: var(--marigold); }
+.msg-team { border-left-color: var(--kraft-dark); background: var(--kraft-soft); }
+.msg-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.msg-pending p { color: var(--muted); }
+.dots::after { content: '…'; animation: blink 1.2s steps(3) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.rt { font-size: 15px; }
+.rt p + p, .rt ul, .rt table { margin-top: 6px; }
+.rt ul { padding-left: 18px; margin-bottom: 0; }
+.rt-table { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
+.rt-table th, .rt-table td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px dashed var(--line); }
+.ask { display: flex; gap: 8px; }
+.ask input { flex: 1; min-width: 0; padding: 11px 14px; min-height: 44px; border: 1.5px solid var(--line); border-radius: var(--r-ctl); background: var(--paper); }
+.ask input:focus-visible { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px var(--marigold-soft); }
+.team { background: var(--paper); border-radius: var(--r-paper); box-shadow: var(--shadow-paper); padding: var(--s6); display: flex; flex-direction: column; gap: var(--s3); border-top: 6px solid var(--kraft); }
+.team-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3); }
+.team-answer { font-size: var(--t-lg); }
+.team-hamper ul { list-style: none; padding: 0; margin: 0 0 8px; }
+.team-hamper li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--line); color: var(--indigo); }
+.team-hamper li span:first-of-type { flex: 1; color: var(--ink); }

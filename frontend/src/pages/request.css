@@ -1,0 +1,32 @@
+.request-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.request-main { display: flex; flex-direction: column; gap: var(--s5); min-width: 0; }
+.request-head { display: flex; flex-direction: column; gap: var(--s3); }
+.request-sub { color: var(--muted); font-size: 17px; margin-top: 6px; max-width: 62ch; }
+.request-status { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.request-notes { font-size: var(--t-sm); background: var(--paper); padding: var(--s3) var(--s4); border-radius: var(--r-paper); }
+.request-lower { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s6); margin-top: var(--s3); }
+.request-side { position: sticky; top: 84px; display: flex; flex-direction: column; gap: var(--s3); }
+.cancel-zone { padding: 0 var(--s2); }
+.muted-link { color: var(--muted); font-size: var(--t-sm); }
+.cancel-confirm { background: var(--paper); padding: var(--s4); border-radius: var(--r-paper); display: flex; flex-direction: column; gap: var(--s3); }
+.cancel-confirm div { display: flex; gap: var(--s2); flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .request-grid { grid-template-columns: minmax(0, 1fr); }
+  .request-side { position: static; }
+}
+@media (max-width: 760px) {
+  .request-lower { grid-template-columns: minmax(0, 1fr); }
+}
+
+.fix-panel { background: var(--paper); border-radius: var(--r-paper); box-shadow: var(--shadow-paper); padding: var(--s5) var(--s6); display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; border-top: 6px solid var(--indigo); }
+.fix-warn { border-top-color: var(--marigold); background: var(--marigold-soft); box-shadow: none; }
+
+.mobile-bar { display: none; }
+@media (max-width: 1080px) {
+  .mobile-bar {
+    position: sticky; bottom: 0; z-index: 15; margin: var(--s5) calc(-1 * var(--s4)) calc(-1 * var(--s7));
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+    padding: 10px var(--s4); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -10px 24px -18px rgba(28,33,64,.5);
+  }
+  .mobile-bar strong { font: 400 var(--t-xl)/1 var(--display); color: var(--indigo); }
+}

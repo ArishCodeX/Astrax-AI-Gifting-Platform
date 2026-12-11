@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+edge_si_data
+tests
+*.pdf
+*.html
+.env

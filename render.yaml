@@ -1,0 +1,39 @@
+# Render Blueprint: two FREE web services. Render dashboard -> New -> Blueprint -> pick this repo.
+# Secrets marked sync:false are asked for once in the dashboard; they are never stored in the repo.
+services:
+  - type: web
+    name: astrax-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: EDGE_SI_LLM_PROVIDER
+        value: openai
+      - key: EDGE_SI_OPENAI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: EDGE_SI_OPENAI_MODEL
+        value: llama-3.3-70b-versatile
+      - key: EDGE_SI_LLM_FALLBACK_TO_MOCK
+        value: "true"
+      - key: OPENAI_API_KEY          # your Groq key (gsk_...)
+        sync: false
+      - key: EDGE_SI_ADMIN_PASSWORD  # admin login for the judges
+        sync: false
+      - key: EDGE_SI_JWT_SECRET
+        generateValue: true
+      - key: EDGE_SI_LEDGER_KEY
+        generateValue: true
+
+  - type: web
+    name: astrax-web
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_UPSTREAM            # the astrax-api URL, e.g. https://astrax-api.onrender.com
+        sync: false

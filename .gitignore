@@ -1,0 +1,23 @@
+# Edge SI runtime data: users, JWT secret, ledger, vector cache - never commit
+edge_si_data/
+.env
+__pycache__/
+.venv/
+
+# packaging (pip install -e .)
+*.egg-info/
+build/
+
+# secrets: never commit (only .env.example is safe)
+.env.*
+!.env.example
+*.pem
+*.key
+
+# python / node build output
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/

@@ -1,0 +1,22 @@
+.slip { background: var(--paper); border-radius: var(--r-paper); padding: 26px 26px 0; box-shadow: var(--shadow-paper); overflow: hidden; }
+.slip-title { font: 600 15px/1 var(--body); color: var(--muted); margin: 0 0 16px; }
+.slip-lines { list-style: none; margin: 0; padding: 0; }
+.slip-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.slip-lines li span:first-child { overflow-wrap: anywhere; }
+.meter { margin: 14px 0 4px; height: 10px; border-radius: 5px; background: var(--chalk); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--marigold); transition: width .6s ease; }
+.meter.over i { background: var(--sindoor); }
+.meter-note { font-size: var(--t-sm); color: var(--muted); margin-bottom: 14px; }
+.meter.over + .meter-note { color: var(--sindoor); font-weight: 500; }
+.slip-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; color: var(--muted); }
+.zone { margin-left: 8px; border: 1.5px solid var(--line); border-radius: 8px; padding: 2px 6px; background: var(--paper); color: var(--ink); font-size: var(--t-sm); }
+.slip-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 8px; }
+.slip-total b { font: 400 36px/1 var(--display); color: var(--indigo); }
+.slip-fine { font-size: var(--t-xs); color: var(--muted); margin-bottom: 18px; }
+.perf { height: 14px; margin: 0 -26px; background: radial-gradient(circle at 7px 7px, var(--chalk) 5px, transparent 5.5px) 0 0/16px 14px repeat-x; }
+.impact { background: var(--leaf-soft); margin: 0 -26px; padding: 18px 26px 22px; color: var(--leaf); }
+.impact strong { display: block; font: 400 26px/1.15 var(--display); }
+.impact p { margin-top: 4px; font-size: 15px; color: #2b5a3e; }
+.slip-cta { margin: 0 -26px; padding: 18px 26px 22px; display: flex; flex-direction: column; gap: 10px; }
+.slip-cta .btn { width: 100%; min-height: 52px; font-size: var(--t-lg); }
+.slip-cta .slip-link { align-self: center; font-size: var(--t-sm); color: var(--leaf-ink); font-weight: 600; }

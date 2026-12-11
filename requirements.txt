@@ -1,0 +1,18 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+numpy>=1.26
+httpx>=0.27
+ortools>=9.10
+pyjwt>=2.8
+python-multipart>=0.0.9
+pytest>=8.0
+# optional but recommended: the NLI HallucinationChecker (cross-encoder/nli-MiniLM2-L6-H768) and real neural
+# embeddings for zero-shot intent (EDGE_SI_EMBEDDER=sentence-transformers). Uncomment to install:
+# sentence-transformers>=3.0
+psutil>=5.9
+# ---- P1 distributed state
+sqlalchemy>=2.0
+psycopg[binary]>=3.1      # PostgreSQL driver (EDGE_SI_DATABASE_URL=postgresql+psycopg://...)
+redis>=5.0                # distributed locks + rate limits (EDGE_SI_REDIS_URL=redis://...)
+fakeredis[lua]>=2.23      # tests / single-process dev when EDGE_SI_REDIS_URL is unset

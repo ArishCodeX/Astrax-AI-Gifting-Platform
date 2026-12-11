@@ -1,0 +1,78 @@
+doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stillwood Craft Lab · UI Mastery Studio</title>
+  <style>
+    @property --angle {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 0deg;
+    }
+    :root {
+      --moss-950: #0e1813;
+      --moss-900: #16241d;
+      --moss-800: #223329;
+      --moss-700: #334638;
+      --paper: #f1f0e6;
+      --paper-card: #f8f7ef;
+      --ink-light: #eef0df;
+      --ink-light-muted: #b7c3b0;
+      --ink-dark: #1d2b22;
+      --ink-dark-muted: #526155;
+      --accent: #aebd71;
+      --accent-bright: #d4e395;
+      --line-dark: rgba(213, 221, 196, 0.16);
+      --line-paper: rgba(38, 53, 42, 0.16);
+      --radius-pill: 999px;
+      --radius-card: 20px;
+      --radius-dock: 12px;
+      --flash-radius: 255px;
+      --shadow-sm: 0px 2px 3px -1px rgba(0, 0, 0, 0.1), 0px 1px 0px 0px rgba(25, 28, 33, 0.02), 0px 0px 0px 1px rgba(25, 28, 33, 0.08);
+      --shadow-md: 0px 0px 0px 1px rgba(0, 0, 0, 0.06), 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0px 6px 6px -3px rgba(0, 0, 0, 0.06), 0px 12px 12px -6px rgba(0, 0, 0, 0.06), 0px 24px 24px -12px rgba(0, 0, 0, 0.06);
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body         if (e.key === "Enter" || e.key === " ") {
+          waveAt = performance.now();
+          target = 0;
+          requestRender();
+        }
+      });
+      lensBtn.addEventListener("blur", () => { target = 0; requestRender(); });
+      lensBtn.addEventListener("click", (e) => {
+        if (e.detail === 0 && target === 0) {
+          contact = [0.5, 0.5];
+          waveAt = performance.now();
+          requestRender();
+        }
+      });
+      toneBtn.addEventListener("click", () => {
+        duskMode = !duskMode;
+        toneBtn.setAttribute("aria-pressed", String(duskMode));
+        toneBtn.textContent = duskMode ? "Light: Dusk" : "Light: Daylight";
+        requestRender();
+      });
+      new ResizeObserver(requestRender).observe(stage);
+      reduced.addEventListener("change", requestRender);
+      requestRender();
+    } else {
+      stage.style.backgroundImage = `url(${buildSeascape().toDataURL()})`;
+      stage.style.backgroundSize = "cover";
+      lensBtn.style.background = "rgba(24, 39, 31, 0.64)";
+      lensBtn.style.backdropFilter = "blur(12px)";
+      lensBtn.style.border = "1px solid rgba(255,255,255,0.28)";
+      toneBtn.addEventListener("click", () => {
+        duskMode = !duskMode;
+        toneBtn.setAttribute("aria-pressed", String(duskMode));
+        toneBtn.textContent = duskMode ? "Light: Dusk" : "Light: Daylight";
+        stage.style.filter = duskMode ? "brightness(0.78) sepia(0.18)" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

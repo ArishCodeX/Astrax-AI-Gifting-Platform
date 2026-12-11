@@ -1,0 +1,7 @@
+.versions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--t-sm); }
+.version-dots { display: flex; gap: 2px; }
+.vdot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+.vdot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--indigo); }
+.vdot[aria-pressed="true"]::before { background: var(--indigo); }
+.vdot:hover::before { box-shadow: 0 0 0 3px var(--indigo-soft); }
+.version-label { color: var(--indigo); font-weight: 500; }

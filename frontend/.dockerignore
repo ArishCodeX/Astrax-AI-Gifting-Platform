@@ -1,0 +1,7 @@
+node_modules
+dist
+test-results
+playwright-report
+*.tmp.mjs
+tsconfig.tsbuildinfo
+e2e

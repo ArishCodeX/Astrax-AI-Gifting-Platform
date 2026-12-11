@@ -1,0 +1,46 @@
+/* The packing table: colours are named after materials in the catalogue. */
+:root {
+  --indigo: #22306B;
+  --indigo-2: #3A4A8F;
+  --indigo-soft: #DDE1F0;
+  --kraft: #C49A6C;
+  --kraft-dark: #9E7548;
+  --kraft-soft: #F1E5D6;
+  --chalk: #EEF0EA;
+  --chalk-2: #E3E6DE;
+  --paper: #FFFFFF;
+  --marigold: #F2A516;
+  --marigold-soft: #FDF0D3;
+  --leaf: #2F7A4F;
+  --leaf-soft: #E1EFE5;
+  --sindoor: #C8352B;
+  --sindoor-soft: #F8E1DE;
+
+  /* Darker inks for small text on the soft tints, so it clears WCAG AA 4.5:1. */
+  --kraft-ink: #7D5A33;
+  --leaf-ink: #276A43;
+  --marigold-ink: #8A5A00;
+
+  --ink: #1C2140;
+  --muted: #5D6382;
+  --line: #D5D8E3;
+
+  --display: "Rozha One", Georgia, serif;
+  --body: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Kalam", cursive;
+
+  /* Radius follows material: cardboard, paper, controls. */
+  --r-box: 6px;
+  --r-paper: 2px;
+  --r-ctl: 10px;
+
+  /* 4px spacing scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* Type scale (modular, ~1.25) */
+  --t-xs: 13px; --t-sm: 14px; --t-md: 16px; --t-lg: 18px; --t-xl: 24px; --t-2xl: 32px; --t-3xl: 44px; --t-4xl: 56px;
+
+  --shadow-paper: 0 14px 30px -20px rgba(28, 33, 64, .5);
+  --shadow-lift: 0 10px 24px -16px rgba(28, 33, 64, .45);
+  --ease-out: cubic-bezier(.2, .9, .3, 1);
+}

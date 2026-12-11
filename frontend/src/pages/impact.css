@@ -1,0 +1,46 @@
+/* The impact report is a sheet of paper: it reads on screen and prints to one or two A4 pages. */
+.impact-page { max-width: 920px; }
+.impact-actions { display: flex; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s5); }
+.impact-sheet { background: var(--paper); border-radius: var(--r-paper); box-shadow: var(--shadow-paper); padding: var(--s7) var(--s7) var(--s6); display: flex; flex-direction: column; gap: var(--s6); border-top: 10px solid var(--leaf); }
+.impact-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s5); }
+.impact-brand { margin: 0; color: var(--leaf-ink); font-weight: 600; font-size: var(--t-sm); }
+.impact-title { margin: var(--s1) 0; font: 400 var(--t-3xl)/1.05 var(--display); color: var(--indigo); }
+.impact-meta { margin: 0; color: var(--muted); }
+.impact-seal { flex: none; transform: rotate(-6deg); border: 3px solid currentColor; border-radius: 6px; padding: 6px 14px; font: 400 var(--t-lg)/1.1 var(--display); text-align: center; max-width: 160px; }
+.impact-seal.is-final { color: var(--leaf-ink); }
+.impact-seal.is-draft { color: var(--kraft-ink); border-style: dashed; }
+
+.impact-hero { display: flex; flex-direction: column; gap: var(--s3); padding-bottom: var(--s6); border-bottom: 1px dashed var(--line); }
+.impact-big { margin: 0; font: 400 var(--t-2xl)/1.1 var(--display); color: var(--ink); }
+.impact-num { display: block; font-size: clamp(56px, 10vw, 104px); line-height: .95; color: var(--leaf); letter-spacing: -.01em; }
+.impact-lede { margin: 0; max-width: 60ch; font-size: var(--t-lg); }
+.impact-per { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s4) var(--s5); margin: var(--s3) 0 0; }
+.impact-per dt { font-size: var(--t-sm); color: var(--muted); }
+.impact-per dd { margin: 0; font-weight: 600; }
+
+.impact-h2 { margin: 0 0 var(--s3); font: 400 var(--t-xl)/1.2 var(--display); color: var(--indigo); }
+.impact-table { width: 100%; border-collapse: collapse; }
+.impact-table th, .impact-table td { text-align: right; padding: 10px 0 10px 12px; border-bottom: 1px dashed var(--line); font-weight: 400; vertical-align: middle; }
+.impact-table th:first-child { text-align: left; padding-left: 0; }
+.impact-table thead th { font-size: var(--t-sm); color: var(--muted); font-weight: 600; }
+.impact-item { display: inline-flex; align-items: center; gap: 10px; }
+.impact-item svg { color: var(--leaf); flex: none; }
+.impact-item small { display: block; color: var(--muted); font-size: var(--t-xs); }
+.impact-foot { font-size: var(--t-sm); color: var(--muted); max-width: 72ch; }
+.impact-foot p { margin: 0 0 var(--s2); }
+.impact-foot code { word-break: break-all; font-size: var(--t-xs); }
+
+@media (max-width: 640px) {
+  .impact-sheet { padding: var(--s5) var(--s4); }
+  .impact-top { flex-direction: column-reverse; }
+  .impact-title { font-size: var(--t-2xl); }
+  .impact-table thead th:nth-child(4), .impact-table td:nth-child(4) { display: none; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .topbar, .impact-actions { display: none !important; }
+  body { background: #fff; }
+  .impact-page { max-width: none; padding: 0; }
+  .impact-sheet { box-shadow: none; padding: 0; }
+  .impact-table tr { break-inside: avoid; }
+}

@@ -1,0 +1,12 @@
+.note-wrap { display: flex; flex-direction: column; gap: var(--s3); }
+.note-head { display: flex; justify-content: space-between; align-items: center; }
+.note-card {
+  background: var(--paper); border-radius: var(--r-paper); padding: 22px 26px; box-shadow: var(--shadow-lift);
+  transform: rotate(-1.2deg); border-top: 6px solid var(--marigold); margin: 4px 4px 8px;
+}
+.note-from { font: 600 13px/1 var(--body); color: var(--muted); }
+.note-msg { font: 400 21px/1.45 var(--hand); color: var(--indigo); margin: 10px 0 6px; }
+.note-greet { font: 400 24px/1.3 var(--hand); color: var(--sindoor); }
+.note-edit { display: flex; flex-direction: column; gap: 10px; background: var(--paper); padding: var(--s4); border-radius: var(--r-paper); }
+.note-edit label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: var(--t-sm); }
+.note-edit input, .note-edit textarea { font-weight: 400; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; font-size: var(--t-md); }
